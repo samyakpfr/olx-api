@@ -23,7 +23,7 @@ func main(){
 		w.Header().Set("Content-Type", "application/json") //set first, as writeHeader sends *flushes* Header
 		w.WriteHeader(http.StatusOK)
 
-		w.Write([]byte(`{"status": "ok"}`))
+		w.Write([]byte(`{"status": "okay"}`))
 	})
 
 	srv := http.Server{
