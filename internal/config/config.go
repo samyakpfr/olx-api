@@ -2,6 +2,7 @@ package config
 
 import ("github.com/joho/godotenv"
 		"os"
+		"log"
 )
 
 type Config struct{
@@ -10,7 +11,9 @@ type Config struct{
 }
 
 func MustLoad() Config{
-	godotenv.Load()
+	if err := godotenv.Load(); err != nil{
+		log.Println("No .env file found...")
+	}
 
 	port := os.Getenv("PORT")
 	if port == ""{

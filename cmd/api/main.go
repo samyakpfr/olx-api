@@ -1,23 +1,19 @@
 package main
 
 import (
+	"fmt"
+	"log"
 	"net/http"
-         "log"
-		 "time"
-		 "github.com/joho/godotenv"
-		 "fmt"
-		 "os"
+	"time"
 
+	"github.com/samyakpfr/olx/internal/config"
 )
 
 
 
 func main(){
 
-	err := godotenv.Load(".env")
-	if err != nil{
-		log.Fatal("Error loading the .env file")
-	}
+	cfg := config.MustLoad() //
 	
 	fmt.Println("Starting the server")
 
@@ -31,7 +27,7 @@ func main(){
 	})
 
 	srv := http.Server{
-		Addr: ":" + os.Getenv("PORT"),
+		Addr: ":" + cfg.Port,
 		Handler: mux,
 		ReadTimeout: time.Second * 10,
 		WriteTimeout: time.Second * 30,
