@@ -7,32 +7,34 @@ import (
 	"time"
 
 	"github.com/samyakpfr/olx/internal/config"
+	"github.com/samyakpfr/olx/internal/db"
 	"github.com/samyakpfr/olx/internal/handlers"
 )
 
+func main() {
 
+	cfg := config.MustLoad()
+	_, err := db.Connect(cfg.DatabaseUrl)
+	if err != nil {
+		log.Fatalf("main.db.connect: %v", err)
+	}
+	log.Println("database connected")
 
-func main(){
-
-	cfg := config.MustLoad() //
-	
 	fmt.Println("Starting the server")
 
 	mux := http.NewServeMux()
 
-	mux.HandleFunc("GET /healthz", handlers.Health)	
+	mux.HandleFunc("GET /healthz", handlers.Health)
 
 	srv := http.Server{
-		Addr: ":" + cfg.Port,
-		Handler: mux,
-		ReadTimeout: time.Second * 10,
+		Addr:         ":" + cfg.Port,
+		Handler:      mux,
+		ReadTimeout:  time.Second * 10,
 		WriteTimeout: time.Second * 30,
-		IdleTimeout: time.Second * 60,
+		IdleTimeout:  time.Second * 60,
 	}
 
-	
-	if err := srv.ListenAndServe(); err != nil{
+	if err := srv.ListenAndServe(); err != nil {
 		log.Fatalf("Server failed %v", err)
 	}
 }
-
