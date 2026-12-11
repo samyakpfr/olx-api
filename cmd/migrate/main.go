@@ -37,8 +37,10 @@ func main() {
 			fmt.Println("migration(up) - done")
 		}
 	case "down":
-		if err := m.Down(); err != nil {
+		if err := m.Steps(-1); err != nil {
 			log.Fatal(err)
+		}else{
+			fmt.Println("migration(down) - done")
 		}
 	default:
 		log.Fatalf(" unknown command :%s", os.Args[1])
